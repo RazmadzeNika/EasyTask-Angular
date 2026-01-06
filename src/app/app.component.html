@@ -1,0 +1,28 @@
+<app-header-component />
+
+<main>
+  <ul id="users">
+    @for (user of users; track user.id) {
+      <li>
+        <app-user
+          [user]="user"
+          [selected]="user.id === selectedUserId"
+          (select)="onSelectUser($event)"
+        />
+      </li>
+    }
+    <!--    <li *ngFor="let user of users">-->
+    <!--      <app-user [user]="user" (select)="onSelectUser($event)" />-->
+    <!--    </li>-->
+  </ul>
+
+  @if (selectedUserId) {
+    <app-tasks
+      [userId]="selectedUserId"
+      [selectedUserId]="selectedUserId"
+      [name]="selectedUser.name"
+    />
+  } @else {
+    <h2>Select a user to see their tasks!</h2>
+  }
+</main>
